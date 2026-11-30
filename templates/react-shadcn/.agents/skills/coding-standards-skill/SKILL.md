@@ -59,6 +59,8 @@ export const Example = memo(() => {
 
 Merge conditional and caller-supplied utility classes with `cn`. Registry components import it from the `cn` package. Application code can also use the re-export from `@/lib/classNames`. Put the caller's classes last so they can override conflicting utilities. Follow `buttonVariants` in `src/components/ui/button.tsx` for components with multiple sizes or variants. [shadcn/ui class merging](https://ui.shadcn.com/docs/changelog/2026-09-cn)
 
+For hover hints on buttons, regions, or other UI elements, prefer the existing `Tooltip` component from `@/components/ui/tooltip` over the native HTML `title` attribute.
+
 ### Dialogs
 
 - Control every `Dialog` from its parent with `open` and `onOpenChange`, for example `<Dialog open={open} onOpenChange={setOpen}>`. Close it by setting `open` to `false` and keep the dialog root mounted after dismissal.

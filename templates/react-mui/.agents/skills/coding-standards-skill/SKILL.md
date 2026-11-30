@@ -146,6 +146,7 @@ export const Example = memo(() => {
 - Extract relatively independent features, visually separate cards or sections, click-switched tab panels, subpages, modals/dialogs, and similar units into their own components. This keeps responsibilities clear and limits coupling between parts of the page.
 - For page-specific components, prefer a sibling file in the same directory as the owning page. For example, a header for `src/views/<viewName>/page.tsx` should live in `src/views/<viewName>/pageHeader.tsx` (with a co-located `pageHeader.style.ts` when it has styles).
 - When a component is shared across pages or is intentionally defined as a generic reusable component, place it under `src/components/<componentName>/` with its implementation and co-located style file.
+- For hover hints on buttons, regions, or other UI elements, prefer the existing `Tooltip` component over the native HTML `title` attribute.
 
 
 ## Styling
