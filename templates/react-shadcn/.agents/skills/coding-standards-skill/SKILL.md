@@ -7,9 +7,9 @@ description: Follow this Canlooks React and Vite template's conventions when add
 
 The `react-shadcn` template uses Vite 8, React 19, TypeScript 6, shadcn/ui, and Tailwind CSS v4. Follow the surrounding code when editing an existing feature.
 
-## File placement
+## File placement and naming
 
-Prefer camelCase for project-defined file and directory names, as in `userProfile/userProfile.tsx`. Preserve names required by the framework, tooling, or shadcn/ui registry.
+Prefer lower camel case (`camelCase`) for application directories and file names under `src/`, including React components and shadcn/ui primitives. Examples include `components/modelTree/modelTree.tsx`, `components/ui/contextMenu.tsx`, and `lib/modelPath.ts`. Keep established role suffixes such as `.store.ts`, `.service.ts`, `.provider.tsx`, and `.worker.ts`.
 
 | Path | Responsibility |
 | --- | --- |
@@ -17,7 +17,7 @@ Prefer camelCase for project-defined file and directory names, as in `userProfil
 | `src/app/` | Compose the application, define routes, and apply the theme. |
 | `src/views/<viewName>/page.tsx` | Export the named, memoized route target. Keep page-specific sections beside the page. |
 | `src/components/<componentName>/<componentName>.tsx` | Implement reusable application components such as `Example`. |
-| `src/components/ui/` | Own the shadcn/ui primitive source installed by the registry. Keep its filenames and public exports compatible with registry imports. |
+| `src/components/ui/` | Keep shadcn/ui primitives here and preserve their public exports. |
 | `src/stores/<domain>.store.ts` | Own shared state and its actions. |
 | `src/services/<domain>.service.ts` | Define the HTTP endpoints for a domain. |
 | `src/types/<domain>.d.ts` | Declare ambient types used across domains. Keep component props and store-specific types near their owner. |
@@ -38,7 +38,7 @@ Before creating a page or adding new content to an existing page, check the offi
 
 Run `npx shadcn add <component>` from the project root to install a primitive with its dependencies. `components.json` configures the New York style, TypeScript client components, Lucide icons, and aliases. Consult the checked-in primitive and the official registry for its API. [shadcn/ui component documentation](https://ui.shadcn.com/llms.txt)
 
-Use native elements and Tailwind utilities for layout and typography. Import primitives and apply semantic color classes as in the example component.
+After adding or updating primitives, rename generated files to `camelCase` and update their import paths in other primitives, application code, and tests. Keep registry names, `data-slot` values, and CSS selectors unchanged.
 
 ```tsx
 import {memo} from 'react'

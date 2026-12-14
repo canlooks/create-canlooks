@@ -7,9 +7,9 @@ description: Follow this Canlooks Next.js template's conventions when adding or 
 
 The `react-shadcn-ssr` template uses Next.js 16, React 19, TypeScript 6, shadcn/ui, and Tailwind CSS v4. Follow the surrounding code when editing an existing feature.
 
-## File placement
+## File placement and naming
 
-Prefer camelCase for project-defined file and directory names, as in `userProfile/userProfile.tsx`. Preserve names required by the framework, tooling, or shadcn/ui registry.
+Prefer lower camel case (`camelCase`) for application directories and file names under `src/`, including React components and shadcn/ui primitives. Examples include `components/modelTree/modelTree.tsx`, `components/ui/contextMenu.tsx`, and `lib/modelPath.ts`. Keep established role suffixes such as `.store.ts`, `.service.ts`, `.provider.tsx`, and `.worker.ts`.
 
 | Path | Responsibility |
 | --- | --- |
@@ -36,9 +36,9 @@ Prefer camelCase for project-defined file and directory names, as in `userProfil
 
 Before creating a page or adding new content to an existing page, check the official shadcn/ui documentation. If an official component or a recommended implementation pattern meets the requirement, prefer it over a custom local implementation.
 
-Run `npx shadcn add <component>` from the project root to install a primitive with its dependencies. `components.json` configures the New York style, React Server Component support, TypeScript, Lucide icons, and aliases. Consult the checked-in primitive and the official registry for its API. [shadcn/ui component documentation](https://ui.shadcn.com/llms.txt)
+Run `npx shadcn add <component>` from the project root to install a primitive with its dependencies. `components.json` configures the New York style, TypeScript client components, Lucide icons, and aliases. Consult the checked-in primitive and the official registry for its API. [shadcn/ui component documentation](https://ui.shadcn.com/llms.txt)
 
-Use native elements and Tailwind utilities for layout and typography. Import primitives and apply semantic color classes as in the example component.
+After adding or updating primitives, rename generated files to `camelCase` and update their import paths in other primitives, application code, and tests. Keep registry names, `data-slot` values, and CSS selectors unchanged.
 
 ```tsx
 'use client'
