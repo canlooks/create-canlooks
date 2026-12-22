@@ -18,7 +18,7 @@ All code generation, file creation, and refactoring work must follow the convent
 
 ## UI design
 
-When generating mockups or writing code for new pages or components, use visual hierarchy, layout, typography, and interaction flow to make the purpose and available actions clear. Add subheadings or brief explanations only where users would otherwise be unsure what to do.
+When generating mockups or writing code for new pages or components, use visual hierarchy, layout, typography, and interaction flow to make the purpose and available actions clear. Try to avoid adding subheadings or brief explanations.
 
 ---
 
